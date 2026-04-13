@@ -1,0 +1,20 @@
+TITLE-ABS-KEY(("web application" OR "web applications"))
+AND
+TITLE-ABS-KEY(("automated security testing" OR "automated vulnerability detection"))
+AND
+TITLE-ABS-KEY(("tool" OR "framework" OR "scanner"))
+AND
+TITLE-ABS-KEY(("XSS" OR "SQL injection" OR "OWASP"))
+AND PUBYEAR > 2019
+About 1 result
+
+
+("web application" OR "web applications") AND ("automated security testing" OR "automated vulnerability detection") AND ("tool" OR "scanner" OR "framework") AND ("XSS" OR "SQL injection" OR "OWASP") AND year >= 2020
+About 529 results (0,13 sec)
+
+
+("web application") AND ("automated security testing") AND ("vulnerability scanner" OR "security scanner" OR "testing tool") AND ("XSS" OR "SQL injection" OR "OWASP") AND year >= 2020
+About 128 results (0,11 sec)
+
+("web application" OR "web applications") AND ("automated security testing" OR "web vulnerability scanning") AND ("tool" OR "scanner" OR "framework") AND ("XSS" OR "SQL injection" OR "OWASP Top 10") AND year >= 2020
+About 315 results (0,10 sec)

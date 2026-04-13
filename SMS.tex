@@ -1,0 +1,211 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{url}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\begin{document}
+
+\title{Systematic mapping study of automated web application security testing}
+
+\author{\IEEEauthorblockN{1\textsuperscript{st} Joonas Tiitson}
+\IEEEauthorblockA{\textit{Software Engineering} \\
+\textit{University of Tartu}\\
+Tartu, Estonia \\
+jtiitson@ut.ee}
+\and
+\IEEEauthorblockN{2\textsuperscript{nd} Johan Hollak}
+\IEEEauthorblockA{\textit{Software Engineering} \\
+\textit{University of Tartu}\\
+Tartu, Estonia \\
+johan.hollak@ut.ee}
+}
+
+\maketitle
+
+\begin{abstract}
+Automated security testing has become an essential component of modern web application development due to the increasing complexity of distributed systems and the persistent prevalence of security vulnerabilities. This systematic mapping study analyzes existing research on automated security testing for web applications. The study investigates publication trends, reported techniques and tools, evaluation practices, referenced standards and best practices, and the reported benefits and limitations of these approaches. The results provide a structured overview of the research landscape and identify gaps and future research directions in automated web application security testing.
+\end{abstract}
+
+\begin{IEEEkeywords}
+automated testing, web security, security testing, web testing
+\end{IEEEkeywords}
+
+\section{Introduction}
+Automated security testing of web applications has evolved significantly due to the increasing complexity of distributed architectures, RESTful APIs, client-side heavy frameworks, and cloud-native deployment models \cite{Theodoropoulos2023}. Modern web systems are vulnerable to well-documented classes of attacks such as injection, cross-site scripting (XSS), cross-site request forgery (CSRF), authentication bypass, and logic flaws.
+
+Despite the availability of mature frameworks and security guidelines (e.g., OWASP Top 10), empirical studies show that vulnerabilities persist due to development velocity and the prioritization of agility in DevOps pipelines \cite{Zhou2023}. Furthermore, the insufficient integration of security testing in CI/CD workflows often stems from a perception of security as a bottleneck or the unsuitability of traditional tools for rapid release cycles \cite{Rajapakse2021}. Consequently, automated security testing has emerged as a critical discipline aimed at improving coverage, scalability, and repeatability compared to manual penetration testing \cite{Feio2024}.
+
+This study systematically maps research and industrial advances in automated web security testing, classifies techniques, evaluates their effectiveness, and identifies open research challenges.
+
+\section{Research Methodology}
+\subsection{Research Questions}
+This systematic mapping study aims to answer the following research questions:
+
+\begin{itemize}
+    \item \textbf{RQ1:} What are the publication trends and venues of studies on automated security testing for web applications?
+    \item \textbf{RQ2:} What automated security testing techniques and tools are reported?
+    \item \textbf{RQ3:} How are these approaches evaluated in terms of effectiveness?
+    \item \textbf{RQ4:} What guidelines or standards (e.g., OWASP) are referenced?
+    \item \textbf{RQ5:} What are the reported benefits and limitations?
+\end{itemize}
+
+\subsection{Search Strategy}
+The search strategy focuses on peer-reviewed literature published between 2020 and 2026. Primary databases include Scopus and Google Scholar. Table~\ref{tab:search_results} summarizes the final search iterations.
+An python script was deployed to create an overall summary of trends exhibited in the titles and abstracts of research papers with section 4 in the search table. This was made to give a broad view of the research papers and the vulnerabilities that are most discussed in automatic security testing.
+
+\begin{table}[htbp]
+\caption{Search Strings and Initial Results}
+\begin{center}
+\begin{tabular}{|c|p{5.5cm}|c|}
+\hline
+\textbf{ID} & \textbf{Search String Logic} & \textbf{Hits} \\
+\hline
+S1 & Scopus: TITLE-ABS-KEY(("web application" OR "web applications") AND ("automated security testing") AND ("OWASP")) & 1 \\
+\hline
+S2 & Scholar: ("web application") AND ("automated security testing") AND ("scanner" OR "tool") AND ("OWASP") & 529 \\
+\hline
+S3 & Scholar: ("web application") AND ("vulnerability scanner") AND ("XSS" OR "SQL injection") & 128 \\
+\hline
+S4 & Scholar: ("web application" OR "web applications") AND ("automated security testing" OR "vulnerability scanner") AND ("OWASP" OR "Injection" OR "XSS" OR "SSRF" OR "CSRF" OR "Broken Access Control" OR "Authentication") since 2022 & 1860 \\
+\hline
+S5 & Scholar: ("web application" OR "web applications") AND ("automated security testing" OR "vulnerability scanner") AND ("OWASP" OR "Injection" OR "XSS" OR "SSRF" OR "CSRF" OR "Broken Access Control" OR "Authentication") AND (source:IEEE OR source:ACM OR source:Springer OR source:Elsevier) since 2022 & 474\\
+\hline
+\end{tabular}
+\label{tab:search_results}
+\end{center}
+\end{table}
+
+\subsection{Inclusion and Exclusion Criteria}
+Studies are included if they focus on automated tools for web security published after 2022. They are excluded if they focus solely on network-level security or manual penetration testing. To lessen the scope and results, only big publishers were looked at. Otherwise the resulting list would be too long to properly search through.
+
+\section{Mapping Results and Analysis}
+The following sections present the findings based on the automated analysis of 500 unique research papers identified through the search strategy.
+
+\subsection{RQ1: Publication Trends (2020--2026)}
+The temporal distribution of the literature reveals a significant shift in research focus. As shown in the yearly breakdown, while traditional vulnerabilities like SQLi and XSS maintained steady research interest, there was a dramatic surge in studies involving \textbf{LLM/AI} integration starting in 2023, peaking with 38 papers in 2025. This suggests a transition from heuristic-based scanners to intelligent, context-aware testing agents.
+
+\subsection{RQ2: Automated Testing Focus Areas}
+Table~\ref{tab:topic_summary} summarizes the total distribution of security topics discussed across the selected dataset. 
+
+\begin{table}[htbp]
+\caption{Total Topic Distribution (2020--2026)}
+\begin{center}
+\begin{tabular}{|l|c|p{4cm}|}
+\hline
+\textbf{Topic} & \textbf{Count} & \textbf{Key Observation} \\
+\hline
+LLM/AI & 131 & Dominant trend; focus on generative testing and remediation. \\
+\hline
+SQLi & 126 & Persistent focus; evolving toward blind and secondary injection. \\
+\hline
+XSS & 117 & High prevalence; focus on DOM-based and stored XSS. \\
+\hline
+Authentication & 37 & Significant increase in SSO and OAuth 2.0 research. \\
+\hline
+CSRF & 18 & Stable; often paired with session management studies. \\
+\hline
+Access Control & 12 & Under-represented; identified as a major research gap. \\
+\hline
+SSRF & 3 & Emerging; specific to cloud-native and microservice architectures. \\
+\hline
+\end{tabular}
+\label{tab:topic_summary}
+\end{center}
+\end{table}
+
+\subsection{RQ4: Standards and Best Practices}
+Reference to the \textbf{OWASP Top 10} remains the gold standard for defining the scope of automated scanners. Interestingly, while the data shows a high volume of SQLi/XSS papers, there is a mismatch with the current OWASP Top 10 (2021) priorities, which places \textit{Broken Access Control} as the \#1 risk, yet our data shows it is only discussed in 12 papers (approx. 6\% of the dataset).
+
+\section{Discussion and Future Directions}
+The mapping results highlight a "Research-Practice Gap." Automated tools are highly mature for injection-style attacks (SQLi, XSS) but struggle with logic-based vulnerabilities like Broken Access Control or SSRF. The recent explosion in AI-driven testing (RQ1) indicates that the community is looking toward Large Language Models to solve the complex state-management issues that traditional DAST tools face.
+
+\section{Conclusion}
+This study mapped 193 papers to identify the landscape of automated web security. We conclude that while automated detection of injection attacks is reaching a high level of maturity, future research must pivot toward logic-heavy vulnerabilities and the formal verification of AI-generated security test cases to ensure reliability in CI/CD pipelines.
+
+\section{Classifications of Security Testing Approaches}
+Based on the mapping data, the literature categorizes automated testing into three primary paradigms, often integrated into modern DevOps pipelines to reduce manual testing efforts.
+
+\subsection{Static Application Security Testing (SAST)}
+SAST involves the analysis of an application’s source code, byte code, or binaries without execution. In our dataset, tools like \textbf{CodeQL} were found to be particularly effective at identifying XSS and code injection vulnerabilities early in the development lifecycle[cite: 55]. Other specialized SAST tools identified include \textbf{NodeJsScan} for JavaScript-based environments [cite: 53] and \textbf{Mocguard}, which uses static analysis to detect missing-owner-check vulnerabilities in Java applications[cite: 58]. The primary advantage of SAST reported in the papers is its ability to pinpoint the exact line of code responsible for a vulnerability[cite: 55, 58].
+
+\subsection{Dynamic Application Security Testing (DAST)}
+DAST remains the most prevalent approach in the literature, testing applications in their running state. \textbf{OWASP ZAP} is the most frequently cited open-source DAST tool, often used as a benchmark for performance[cite: 1, 2, 11, 13, 17]. Other prominent DAST scanners identified include \textbf{Burp Suite} [cite: 25, 30], \textbf{Arachni} [cite: 17], and \textbf{Acunetix}[cite: 7, 31, 122]. Recent advancements in DAST focus on evolving from simple heuristic-based crawlers to "intelligent" scanners that synchronize attack intent to bypass modern defenses[cite: 155].
+
+\subsection{Interactive Application Security Testing (IAST) and Hybrid Methods}
+A growing trend in the literature is the use of hybrid frameworks that combine the visibility of SAST with the real-world attack simulation of DAST. One study proposed a unified framework combining static and dynamic analysis with machine learning, reporting a 70\% reduction in false positives and a 90\% reduction in scan time compared to using tools individually[cite: 46]. Other hybrid systems leverage interceptor proxies and automated scanners to detect complex vulnerabilities like CSRF and Broken Access Control[cite: 3, 57].
+
+\section{Mapping Results and Analysis (Continued)}
+
+\subsection{RQ3: Effectiveness and Evaluation}
+Effectiveness is typically measured through vulnerability detection rate and accuracy. While \textbf{OWASP ZAP} is a standard, custom-built scanners in the dataset reported outperforming it by up to 30\% in specific contexts[cite: 2, 176]. Comparative studies show that scanner effectiveness varies by vulnerability type; for example, \textbf{Nessus} and \textbf{OpenVAS} were found to outperform ZAP in certain SQLi and XSS scenarios[cite: 22, 159]. Notably, AI-driven approaches are setting new benchmarks, with one LLM-based methodology achieving a 3.5x speedup in solving security challenges compared to manual human efforts.
+
+\subsection{RQ5: Reported Benefits and Limitations}
+The primary benefits of automated testing cited are scalability and integration into CI/CD pipelines, enabling "overnight" testing for large systems[cite: 17, 51]. However, several limitations persist:
+\begin{itemize}
+    \item \textbf{High False Positives:} Many tools still struggle with accuracy, requiring manual verification[cite: 178].
+    \item \textbf{Logic Gaps:} Automated tools are highly mature for injection-style attacks but remain limited in detecting complex business logic flaws and SSRF[cite: 1, 113, 160].
+    \item \textbf{Modern Web Architectures:} Traditional scanners often fail to provide adequate coverage for SPA (Single Page Applications) and microservices due to state-management complexities[cite: 113, 125].
+\end{itemize}
+
+\section{Discussion and Future Directions}
+The "Research-Practice Gap" identified in RQ4 is stark: while Broken Access Control is the top priority for OWASP, it is one of the least discussed topics in the research literature (Table~\ref{tab:topic_summary}). Future research must pivot toward these logic-based vulnerabilities. The surge in AI-driven testing [cite: 119, 166] suggests that Large Language Models (LLMs) will play a critical role in solving the "state-awareness" problem that currently limits DAST tools. Specifically, projects like \textbf{VulScanWare} demonstrate the potential for AI not just to detect, but to generate context-aware remediation patches automatically.
+\section{Abbreviations and Terms}
+To ensure clarity throughout this mapping study, Table~\ref{tab:abbreviations} defines the primary technical terms and acronyms used in the context of automated web security testing.
+
+\begin{table}[htbp]
+\caption{Key Abbreviations and Definitions}
+\begin{center}
+\begin{tabular}{|l|p{6cm}|}
+\hline
+\textbf{Term} & \textbf{Definition} \\
+\hline
+\textbf{SAST} & \textbf{Static Application Security Testing:} Analysis of application source code, byte code, or binaries for vulnerabilities without executing the program. \\
+\hline
+\textbf{DAST} & \textbf{Dynamic Application Security Testing:} Testing the application in its running state to find vulnerabilities through simulated external attacks. \\
+\hline
+\textbf{IAST} & \textbf{Interactive Application Security Testing:} A hybrid approach using instrumentation agents to monitor application behavior and data flow during runtime. \\
+\hline
+\textbf{SCA} & \textbf{Software Composition Analysis:} Automated identification of open-source components and their known vulnerabilities (CVEs). \\
+\hline
+\textbf{CI/CD} & \textbf{Continuous Integration and Continuous Deployment:} A set of operating principles and practices that enable application development teams to deliver code changes more frequently and reliably. \\
+\hline
+\textbf{XSS} & \textbf{Cross-Site Scripting:} A vulnerability allowing attackers to inject malicious scripts into web pages viewed by other users. \\
+\hline
+\textbf{SQLi} & \textbf{SQL Injection:} A type of vulnerability where an attacker interferes with the queries that an application makes to its database. \\
+\hline
+\textbf{OWASP} & \textbf{Open Web Application Security Project:} A nonprofit foundation that works to improve the security of software, famous for the "OWASP Top 10" list. \\
+\hline
+\end{tabular}
+\label{tab:abbreviations}
+\end{center}
+\end{table}
+\begin{thebibliography}{00}
+
+\bibitem{Theodoropoulos2023} 
+T. Theodoropoulos et al., ``Security in Cloud-Native Services: A Survey,'' \textit{Journal of Cybersecurity and Privacy}, vol. 3, no. 4, pp. 758--793, 2023.
+
+\bibitem{Zhou2023} 
+X. Zhou et al., ``Revisit security in the era of DevOps: An evidence-based inquiry into DevSecOps industry,'' \textit{IET Software}, vol. 17, no. 4, pp. 435--454, 2023.
+
+\bibitem{Rajapakse2021} 
+R. N. Rajapakse, M. Zahedi, and M. A. Babar, ``An Empirical Analysis of Practitioners' Perspectives on Security Tool Integration into DevOps,'' in \textit{Proc. ESEM '21}, 2021.
+
+\bibitem{Feio2024} 
+M. Feio et al., ``An Empirical Study of DevSecOps Focused on Continuous Security Testing,'' in \textit{Proc. SysSec @ DPSS}, 2024.
+
+\bibitem{Ahmad2025} 
+S. S. Ahmad, M. J. Khan, and S. W. Jafar, ``Cybersecurity in DevOps Environments: A Systematic Literature Review,'' \textit{IEEE Access}, vol. 13, 2025. 
+
+\bibitem{b8} V. Garousi, S. Bauer, and M. Felderer, ``NLP-assisted software testing: A systematic review,'' arXiv preprint arXiv:1806.00696, 2018.
+
+\end{thebibliography}
+
+\end{document}

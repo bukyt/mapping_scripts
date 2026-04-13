@@ -1,0 +1,5 @@
+What benefits are there to automatic security testing for web applications?
+What are the most succesful implementations of automatic security testing for web applications?
+Which guidelines are followed most often when implementing automatic security testing?
+When and where have there been studies conducted about automatic security testing?
+What has been the results of the conducted studies?
