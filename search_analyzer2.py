@@ -6,24 +6,76 @@ import random
 
 # --- 1. CONFIGURATION ---
 # The specific prompt you provided
-SEARCH_QUERY = ('("web application" OR "web applications") AND '
-                '("automated security testing" OR "vulnerability scanner") AND '
-                '("OWASP" OR "Injection" OR "XSS" OR "SSRF" OR "CSRF" OR "Broken Access Control" OR "Authentication") AND '
-                '(source:IEEE OR source:ACM OR source:Springer OR source:Elsevier)')
+SEARCH_QUERY = (
+    '("web application" OR "web applications") AND '
+    '("automated security testing" OR "vulnerability scanning" OR "security testing" OR "vulnerability scanner") AND '
+    '("OWASP" OR '
+    '"Broken Access Control" OR '
+    '"Cryptographic Failures" OR '
+    '"Injection" OR '
+    '"Insecure Design" OR '
+    '"Security Misconfiguration" OR '
+    '"Vulnerable and Outdated Components" OR '
+    '"Software and Data Integrity Failures" OR '
+    '"Security Logging and Monitoring Failures" OR '
+    '"Server-Side Request Forgery" OR '
+    '"SSRF" OR '
+    '"XSS" OR '
+    '"CSRF" OR '
+    '"Authentication Failures") AND '
+    '(source:IEEE OR source:ACM OR source:Springer OR source:Elsevier)')
 
 START_YEAR = 2020
-MAX_RESULTS = 700  # Set lower to avoid bot detection; increase at your own risk
+MAX_RESULTS = 2000  # Set lower to avoid bot detection; increase at your own risk
 OUTPUT_FILE = "scholar_results.csv"
 
 # Vulnerability Map for keyword tagging
 vuln_map = {
-    "SQL Injection": ["sql injection", "sqli", "injection"],
-    "XSS": ["xss", "cross-site scripting"],
-    "CSRF": ["csrf", "cross-site request forgery"],
-    "Access Control": ["access control", "authorization", "idor", "broken access"],
-    "SSRF": ["ssrf", "server-side request forgery"],
-    "Authentication": ["authentication", "broken auth", "session management"],
-    "API Security": ["api security", "bola", "mass assignment"]
+    "A01 Broken Access Control": [
+        "broken access control", "authorization", "idor", "access control"
+    ],
+
+    "A02 Cryptographic Failures": [
+        "cryptographic failure", "weak encryption", "tls", "ssl", "encryption"
+    ],
+
+    "A03 Injection": [
+        "injection", "sql injection", "xss", "cross-site scripting",
+        "command injection", "ldap injection", "nosql injection"
+    ],
+
+    "A04 Insecure Design": [
+        "insecure design", "threat modeling", "design flaw"
+    ],
+
+    "A05 Security Misconfiguration": [
+        "security misconfiguration", "misconfiguration", "default credentials",
+        "open port", "exposed service"
+    ],
+
+    "A06 Vulnerable and Outdated Components": [
+        "vulnerable component", "outdated library", "dependency vulnerability",
+        "supply chain component"
+    ],
+
+    "A07 Identification and Authentication Failures": [
+        "authentication", "broken authentication", "session management",
+        "login bypass", "credential stuffing"
+    ],
+
+    "A08 Software and Data Integrity Failures": [
+        "software integrity", "supply chain", "code signing", "deserialization",
+        "ci/cd", "dependency confusion"
+    ],
+
+    "A09 Security Logging and Monitoring Failures": [
+        "logging failure", "insufficient logging", "monitoring",
+        "alerting", "audit log"
+    ],
+
+    "A10 Server-Side Request Forgery (SSRF)": [
+        "ssrf", "server-side request forgery"
+    ]
 }
 
 def fetch_scholar_data():
@@ -61,7 +113,7 @@ def fetch_scholar_data():
                 print(f"[{processed_count}] Saved: {title[:50]}...")
 
                 # Crucial: Variable sleep to mimic human browsing
-                time.sleep(random.uniform(5, 10))
+                time.sleep(random.uniform(1.5, 3.5))
 
     except Exception as e:
         print(f"\nStopped early! Reason: {e}")
